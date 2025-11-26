@@ -1,0 +1,110 @@
+<!--
+  HW4 Part 2 — Live Updating Table + jQuery UI Sliders + Tab Saving
+  Author: Sri Bhargava Dendukuri
+    Email: SriBhargava_Dendukuri@student.uml.edu
+  Course: COMP 4610 - GUI Programming I
+  Features Implemented:
+    • Live preview table (no submit needed)
+    • jQuery UI Sliders for all 4 input ranges
+    • Real-time table generation while typing or sliding
+    • Save table snapshots as tabs
+    • Delete active tab or multiple selected tabs
+  Libraries Used:
+    • jQuery 3.6.4
+    • jQuery Validation Plugin — https://jqueryvalidation.org/
+    • jQuery UI Slider + Tabs — https://jqueryui.com/
+-->
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1.0">
+  <title>HW4 Part 2 — Sliders + Tabs</title>
+
+  <link rel="stylesheet" href="styles.css">
+
+  <!-- jQuery core -->
+  <script src="https://code.jquery.com/jquery-3.6.4.min.js"></script>
+
+  <!-- jQuery UI (sliders + tabs) -->
+  <link rel="stylesheet" href="https://code.jquery.com/ui/1.13.2/themes/base/jquery-ui.css">
+  <script src="https://code.jquery.com/ui/1.13.2/jquery-ui.min.js"></script>
+
+  <!-- jQuery Validation plugin -->
+  <script src="https://cdn.jsdelivr.net/npm/jquery-validation@1.19.5/dist/jquery.validate.min.js"></script>
+</head>
+
+<body>
+
+<main class="container">
+  <h1>HW4 · Part 2 — Sliders + Tabs + Live Update</h1>
+  <p class="subtle">Move sliders or type → table updates live. Save each table as its own tab.</p>
+
+  <!-- Tabs wrapper -->
+  <div id="tabs">
+    <ul>
+      <li><a href="#tab-main">Table Generator</a></li>
+    </ul>
+
+    <!-- TAB #1 — Input + live preview -->
+    <div id="tab-main">
+
+      <form id="hw4-form" novalidate>
+        <div class="grid">
+
+          <label class="field">
+            <span>Horizontal Start</span>
+            <input id="hStart" name="hStart" type="number">
+            <div id="hStartSlider" class="slider"></div>
+          </label>
+
+          <label class="field">
+            <span>Horizontal End</span>
+            <input id="hEnd" name="hEnd" type="number">
+            <div id="hEndSlider" class="slider"></div>
+          </label>
+
+          <label class="field">
+            <span>Vertical Start</span>
+            <input id="vStart" name="vStart" type="number">
+            <div id="vStartSlider" class="slider"></div>
+          </label>
+
+          <label class="field">
+            <span>Vertical End</span>
+            <input id="vEnd" name="vEnd" type="number">
+            <div id="vEndSlider" class="slider"></div>
+          </label>
+
+        </div>
+      </form>
+
+      <div class="actions">
+        <button id="saveTab">Save Table as Tab</button>
+        <button id="deleteActive">Delete Active Tab</button>
+        <button id="deleteMarked">Delete Selected Tabs</button>
+      </div>
+
+      <h3 class="subtle">Live Table Preview</h3>
+
+      <section class="table-wrap">
+        <div class="scroll">
+          <table id="preview">
+            <thead></thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </section>
+
+      <h3 class="subtle" style="margin-top:20px;">Manage Saved Tables</h3>
+      <div id="tabList"></div> <!-- checkboxes appear here -->
+
+    </div>
+  </div>
+</main>
+
+<script src="app.js"></script>
+</body>
+</html>
