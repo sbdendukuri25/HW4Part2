@@ -1,7 +1,7 @@
 # README — HW4 (Part 2)
 Author: **Sri Bhargava Dendukuri**  
 Course: **COMP 4610 — GUI Programming I**
-Repo: https://github.com/<username>/hw3-dynamic-table
+Repo: https://github.com/sbdendukuri25/HW4Part2.git
 Live: https://<username>.github.io/hw3-dynamic-table/
 
 ----------------------------------------------
